@@ -1,0 +1,8 @@
+{
+  "service": "checkout-api",
+  "version": "2026.12.1",
+  "environment": "staging",
+  "checksum_algorithm": "sha256",
+  "compliance_classification": "CONFIDENTIAL-INTERNAL",
+  "owner_team": "platform-sre"
+}

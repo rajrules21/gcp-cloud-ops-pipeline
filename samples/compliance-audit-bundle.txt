@@ -1,0 +1,4 @@
+ARTIFACT_TYPE=compliance_audit_bundle
+SERVICE=payment-ledger-worker
+SLO_TARGET=99.95
+AUDIT_NOTES=Verified zero-downtime rollout and KMS envelope protection.

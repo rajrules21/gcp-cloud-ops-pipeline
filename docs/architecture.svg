@@ -1,0 +1,272 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" width="1600" height="960" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A73E8"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F9D58"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1600" height="960" fill="#FFFFFF"/>
+
+  <!-- Title Bar -->
+  <text x="40" y="42" font-size="22" font-weight="700" fill="#111827">GCP Cloud Engineering &amp; Python Automation Pipeline Architecture</text>
+  <text x="40" y="66" font-size="13" fill="#4B5563">Event-driven artifact ingestion, KMS field encryption, Pub/Sub + Dead-Letter Topic decoupling, transactional Firestore state ledger, and offline Docker emulators</text>
+
+  <!-- LEFT COLUMN: Local Producer & CLI -->
+  <!-- Sample Artifacts Box -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="150" width="225" height="175" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+    <rect x="40" y="150" width="225" height="30" rx="10" fill="#E2E8F0"/>
+    <rect x="40" y="168" width="225" height="12" fill="#E2E8F0"/>
+    <text x="152" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Local / CI Artifacts</text>
+    <rect x="58" y="196" width="189" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="152" y="217" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">release-manifest-v1.json</text>
+    <rect x="58" y="238" width="189" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="152" y="259" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">compliance-audit-bundle.txt</text>
+    <text x="152" y="302" text-anchor="middle" font-size="11" font-weight="600" fill="#0284C7">SHA-256 computed on ingest</text>
+  </g>
+
+  <!-- Unified Python CLI Box -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="385" width="225" height="230" rx="10" fill="#F8FAFC" stroke="#4F46E5" stroke-width="1.5"/>
+    <rect x="40" y="385" width="225" height="32" rx="10" fill="#EEF2FF"/>
+    <rect x="40" y="405" width="225" height="12" fill="#EEF2FF"/>
+    <text x="152" y="406" text-anchor="middle" font-size="13" font-weight="700" fill="#3730A3">Unified CLI (gcp-ops)</text>
+
+    <rect x="58" y="432" width="189" height="34" rx="5" fill="#FFFFFF" stroke="#C7D2FE"/>
+    <text x="152" y="453" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1E293B">gcp-ops bootstrap</text>
+
+    <rect x="58" y="474" width="189" height="34" rx="5" fill="#FFFFFF" stroke="#C7D2FE"/>
+    <text x="152" y="495" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1E293B">gcp-ops ingest --file ...</text>
+
+    <rect x="58" y="516" width="189" height="34" rx="5" fill="#FFFFFF" stroke="#C7D2FE"/>
+    <text x="152" y="537" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1E293B">gcp-ops worker --once</text>
+
+    <rect x="58" y="558" width="189" height="34" rx="5" fill="#FFFFFF" stroke="#C7D2FE"/>
+    <text x="152" y="579" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1E293B">gcp-ops audit --status ...</text>
+  </g>
+
+  <!-- Docker Compose / Testing Box -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="675" width="225" height="190" rx="10" fill="#F8FAFC" stroke="#0284C7" stroke-width="1.5"/>
+    <rect x="40" y="675" width="225" height="30" rx="10" fill="#E0F2FE"/>
+    <rect x="40" y="693" width="225" height="12" fill="#E0F2FE"/>
+    <text x="152" y="695" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0369A1">Local Offline Mode</text>
+    <text x="152" y="726" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">LOCAL_EMULATOR_MODE=true</text>
+    <text x="58" y="750" font-size="10.5" fill="#334155">• fake-gcs-server (:4443)</text>
+    <text x="58" y="768" font-size="10.5" fill="#334155">• Pub/Sub Emulator (:8085)</text>
+    <text x="58" y="786" font-size="10.5" fill="#334155">• Firestore Emulator (:8080)</text>
+    <text x="58" y="804" font-size="10.5" fill="#334155">• AES-256-GCM Local KMS</text>
+    <text x="58" y="822" font-size="10.5" fill="#334155">• AnonymousCredentials()</text>
+    <rect x="58" y="832" width="189" height="24" rx="4" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="152" y="848" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">pytest: Zero GCP Billing</text>
+  </g>
+
+  <!-- MAIN GCP BOUNDARY -->
+  <rect x="305" y="95" width="1255" height="825" rx="12" fill="#FAFCFF" stroke="#1A73E8" stroke-width="2" stroke-dasharray="8 5"/>
+  <rect x="325" y="82" width="490" height="28" rx="6" fill="#1A73E8"/>
+  <text x="570" y="101" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Google Cloud Platform (Live ADC) / Docker Compose Emulators</text>
+
+  <!-- TOP SECURITY & OBSERVABILITY STRIP -->
+  <!-- Secret Manager -->
+  <g filter="url(#shadow)">
+    <rect x="340" y="135" width="380" height="140" rx="10" fill="#FFFFFF" stroke="#DB4437" stroke-width="1.5"/>
+    <rect x="340" y="135" width="380" height="30" rx="10" fill="#FCE8E6"/>
+    <rect x="340" y="153" width="380" height="12" fill="#FCE8E6"/>
+    <text x="358" y="155" font-size="13" font-weight="700" fill="#C5221F">Secret Manager (Zero Hardcoded Secrets)</text>
+    <text x="358" y="186" font-size="11.5" font-weight="600" fill="#0F172A">Secret: pipeline-webhook-signing-key</text>
+    <text x="358" y="206" font-size="11" fill="#475569">• Versioned retrieval (latest / pinned)</text>
+    <text x="358" y="224" font-size="11" fill="#475569">• Create, rotate &amp; disable old versions</text>
+    <text x="358" y="242" font-size="11" fill="#475569">• LocalSecretsClient fallback in emulator mode</text>
+  </g>
+
+  <!-- Cloud KMS -->
+  <g filter="url(#shadow)">
+    <rect x="745" y="135" width="415" height="140" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+    <rect x="745" y="135" width="415" height="30" rx="10" fill="#FEF3C7"/>
+    <rect x="745" y="153" width="415" height="12" fill="#FEF3C7"/>
+    <text x="763" y="155" font-size="13" font-weight="700" fill="#B45309">Cloud KMS (Field-Level Cryptography)</text>
+    <text x="763" y="186" font-size="11.5" font-weight="600" fill="#0F172A">Key: .../keyRings/ops-pipeline-ring/cryptoKeys/artifact-metadata-key</text>
+    <text x="763" y="206" font-size="11" fill="#475569">• Symmetric encrypt/decrypt with AAD bound to event_id</text>
+    <text x="763" y="224" font-size="11" fill="#475569">• Protects classification &amp; audit notes before persistence</text>
+    <text x="763" y="242" font-size="11" fill="#475569">• LocalKmsClient (AES-256-GCM) when offline</text>
+  </g>
+
+  <!-- Structured Logging -->
+  <g filter="url(#shadow)">
+    <rect x="1185" y="135" width="340" height="140" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+    <rect x="1185" y="135" width="340" height="30" rx="10" fill="#F1F5F9"/>
+    <rect x="1185" y="153" width="340" height="12" fill="#F1F5F9"/>
+    <text x="1203" y="155" font-size="13" font-weight="700" fill="#1E293B">Structured JSON Observability</text>
+    <text x="1203" y="186" font-size="11" fill="#334155">Single-line JSON logs with correlation IDs:</text>
+    <rect x="1203" y="198" width="304" height="58" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="1213" y="216" font-size="10.5" font-family="Consolas, monospace" fill="#0F172A">{"event_id": "...", "sha256": "...",</text>
+    <text x="1213" y="233" font-size="10.5" font-family="Consolas, monospace" fill="#0F172A"> "duration_ms": 42.1, "level": "INFO"}</text>
+  </g>
+
+  <!-- MIDDLE EVENT-DRIVEN FLOW -->
+  <!-- GCS Staging Bucket -->
+  <g filter="url(#shadow)">
+    <rect x="340" y="340" width="275" height="245" rx="10" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.8"/>
+    <rect x="340" y="340" width="275" height="32" rx="10" fill="#DBEAFE"/>
+    <rect x="340" y="360" width="275" height="12" fill="#DBEAFE"/>
+    <text x="477" y="361" text-anchor="middle" font-size="13" font-weight="700" fill="#1E40AF">Cloud Storage (Staging)</text>
+
+    <text x="358" y="395" font-size="12" font-weight="700" fill="#0F172A">ops-artifact-staging</text>
+    <text x="358" y="416" font-size="11" fill="#475569">• Uniform Bucket-Level Access</text>
+    <text x="358" y="434" font-size="11" fill="#475569">• Object Versioning Enabled</text>
+    <text x="358" y="452" font-size="11" fill="#475569">• Lifecycle Expiry (30 days)</text>
+
+    <rect x="358" y="468" width="239" height="96" rx="6" fill="#EFF6FF" stroke="#93C5FD"/>
+    <text x="368" y="488" font-size="11" font-weight="700" fill="#1D4ED8">Custom Object Metadata</text>
+    <text x="368" y="507" font-size="10.5" fill="#1E3A8A">x-goog-meta-uploaded-by</text>
+    <text x="368" y="524" font-size="10.5" fill="#1E3A8A">x-goog-meta-sha256</text>
+    <text x="368" y="541" font-size="10.5" fill="#1E3A8A">x-goog-meta-env</text>
+    <text x="368" y="556" font-size="10.5" fill="#1E3A8A">x-goog-meta-event-id</text>
+  </g>
+
+  <!-- Pub/Sub Topic + Subscription + DLT -->
+  <g filter="url(#shadow)">
+    <rect x="655" y="340" width="295" height="245" rx="10" fill="#FFFFFF" stroke="#0F9D58" stroke-width="1.8"/>
+    <rect x="655" y="340" width="295" height="32" rx="10" fill="#D1FAE5"/>
+    <rect x="655" y="360" width="295" height="12" fill="#D1FAE5"/>
+    <text x="802" y="361" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">Cloud Pub/Sub</text>
+
+    <rect x="673" y="388" width="259" height="62" rx="6" fill="#F0FDF4" stroke="#86EFAC"/>
+    <text x="802" y="407" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">Topic: artifact-ingested-events</text>
+    <text x="802" y="425" text-anchor="middle" font-size="10.5" fill="#15803D">JSON: event_id, bucket, object_name,</text>
+    <text x="802" y="440" text-anchor="middle" font-size="10.5" fill="#15803D">sha256, encrypted_classification</text>
+
+    <rect x="673" y="462" width="259" height="44" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="802" y="481" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Pull Sub: artifact-worker-sub</text>
+    <text x="802" y="497" text-anchor="middle" font-size="10.5" fill="#475569">ack() after Firestore commit | nack() on error</text>
+
+    <rect x="673" y="518" width="259" height="50" rx="6" fill="#FEF2F2" stroke="#FCA5A5"/>
+    <text x="802" y="538" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C">Dead-Letter Topic: artifact-ingested-dlt</text>
+    <text x="802" y="555" text-anchor="middle" font-size="10.5" fill="#991B1B">Poison-pill isolation (max 5 attempts)</text>
+  </g>
+
+  <!-- Background Worker -->
+  <g filter="url(#shadow)">
+    <rect x="990" y="340" width="265" height="245" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+    <rect x="990" y="340" width="265" height="32" rx="10" fill="#EDE9FE"/>
+    <rect x="990" y="360" width="265" height="12" fill="#EDE9FE"/>
+    <text x="1122" y="361" text-anchor="middle" font-size="13" font-weight="700" fill="#5B21B6">Background Worker</text>
+
+    <text x="1008" y="396" font-size="11.5" font-weight="700" fill="#0F172A">Execution Modes</text>
+    <text x="1008" y="414" font-size="11" fill="#475569">• Batch pull (--once)</text>
+    <text x="1008" y="431" font-size="11" fill="#475569">• Streaming pull (continuous)</text>
+
+    <rect x="1008" y="446" width="229" height="120" rx="6" fill="#FAF5FF" stroke="#D8B4FE"/>
+    <text x="1018" y="466" font-size="11" font-weight="700" fill="#6B21A8">Idempotent Processing Steps</text>
+    <text x="1018" y="485" font-size="10.5" fill="#4C1D95">1. Txn claim: INGESTED -&gt; PROCESSING</text>
+    <text x="1018" y="502" font-size="10.5" fill="#4C1D95">2. Download &amp; verify SHA-256</text>
+    <text x="1018" y="519" font-size="10.5" fill="#4C1D95">3. Decrypt KMS classification</text>
+    <text x="1018" y="536" font-size="10.5" fill="#4C1D95">4. Copy object to archive bucket</text>
+    <text x="1018" y="553" font-size="10.5" fill="#4C1D95">5. Update COMPLETED &amp; ack()</text>
+  </g>
+
+  <!-- GCS Processed Archive Bucket -->
+  <g filter="url(#shadow)">
+    <rect x="1295" y="340" width="230" height="245" rx="10" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.8"/>
+    <rect x="1295" y="340" width="230" height="32" rx="10" fill="#DBEAFE"/>
+    <rect x="1295" y="360" width="230" height="12" fill="#DBEAFE"/>
+    <text x="1410" y="361" text-anchor="middle" font-size="13" font-weight="700" fill="#1E40AF">Cloud Storage (Archive)</text>
+
+    <text x="1312" y="395" font-size="12" font-weight="700" fill="#0F172A">ops-artifact-processed</text>
+    <text x="1312" y="418" font-size="11" fill="#475569">• Verified immutable archive</text>
+    <text x="1312" y="436" font-size="11" fill="#475569">• Object Versioning Enabled</text>
+    <text x="1312" y="454" font-size="11" fill="#475569">• Prefix filtering &amp; listing</text>
+
+    <rect x="1312" y="474" width="196" height="88" rx="6" fill="#EFF6FF" stroke="#93C5FD"/>
+    <text x="1410" y="495" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">V4 Signed URLs</text>
+    <text x="1410" y="514" text-anchor="middle" font-size="10.5" fill="#1E3A8A">Time-limited GET access</text>
+    <text x="1410" y="531" text-anchor="middle" font-size="10.5" fill="#1E3A8A">when running with live</text>
+    <text x="1410" y="548" text-anchor="middle" font-size="10.5" fill="#1E3A8A">GCP service account creds</text>
+  </g>
+
+  <!-- BOTTOM FIRESTORE STATE LEDGER -->
+  <g filter="url(#shadow)">
+    <rect x="340" y="640" width="1185" height="250" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
+    <rect x="340" y="640" width="1185" height="34" rx="10" fill="#E0F2FE"/>
+    <rect x="340" y="660" width="1185" height="14" fill="#E0F2FE"/>
+    <text x="360" y="662" font-size="13.5" font-weight="700" fill="#0369A1">Cloud Firestore — Stateful Audit Ledger (Collection: pipeline_events, Keyed by event_id)</text>
+
+    <!-- State Machine Pipeline -->
+    <rect x="365" y="694" width="175" height="68" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="452" y="722" text-anchor="middle" font-size="13" font-weight="700" fill="#1D4ED8">INGESTED</text>
+    <text x="452" y="742" text-anchor="middle" font-size="10.5" fill="#1E40AF">Idempotent initial write</text>
+
+    <path d="M 540 728 L 598 728" fill="none" stroke="#1A73E8" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+
+    <rect x="602" y="694" width="235" height="68" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="719" y="722" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309">PROCESSING</text>
+    <text x="719" y="742" text-anchor="middle" font-size="10.5" fill="#92400E">@firestore.transactional lock</text>
+
+    <path d="M 837 714 L 910 714" fill="none" stroke="#0F9D58" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+    <path d="M 837 744 L 875 744 L 875 815 L 910 815" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+    <rect x="914" y="690" width="250" height="68" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+    <text x="1039" y="718" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">COMPLETED</text>
+    <text x="1039" y="738" text-anchor="middle" font-size="10.5" fill="#065F46">Archive ref + KMS audit note</text>
+
+    <rect x="914" y="782" width="250" height="68" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+    <text x="1039" y="810" text-anchor="middle" font-size="13" font-weight="700" fill="#B91C1C">FAILED</text>
+    <text x="1039" y="830" text-anchor="middle" font-size="10.5" fill="#991B1B">Checksum mismatch / error diagnostic</text>
+
+    <!-- Audit & Query Operations Card -->
+    <rect x="1200" y="690" width="300" height="175" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="1350" y="716" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Audit &amp; Ledger Operations</text>
+    <line x1="1218" y1="726" x2="1482" y2="726" stroke="#E2E8F0"/>
+    <text x="1218" y="748" font-size="11" fill="#334155">• Query by status (--status COMPLETED)</text>
+    <text x="1218" y="768" font-size="11" fill="#334155">• Filter by env (--env production)</text>
+    <text x="1218" y="788" font-size="11" fill="#334155">• Decrypt KMS classification &amp; notes</text>
+    <text x="1218" y="808" font-size="11" fill="#334155">• Attach encrypted notes (annotate)</text>
+    <text x="1218" y="828" font-size="11" fill="#334155">• Purge test records (purge)</text>
+    <text x="1218" y="848" font-size="10.5" font-weight="600" fill="#0369A1">Duplicate deliveries safely skipped</text>
+
+    <!-- Duplicate delivery note -->
+    <rect x="365" y="788" width="472" height="62" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="380" y="810" font-size="11" font-weight="700" fill="#0F172A">Concurrency &amp; Redelivery Safety</text>
+    <text x="380" y="830" font-size="10.5" fill="#475569">If Pub/Sub redelivers an event_id already in PROCESSING or COMPLETED,</text>
+    <text x="380" y="844" font-size="10.5" fill="#475569">claim_for_processing() returns False atomically — zero double processing.</text>
+  </g>
+
+  <!-- ARROWS / CONNECTORS -->
+  <!-- Artifacts -> CLI ingest -->
+  <path d="M 152 325 L 152 381" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#arrow)"/>
+  <!-- CLI -> Secret Manager / KMS -->
+  <path d="M 265 445 L 285 445 L 285 205 L 336 205" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <!-- CLI -> GCS Staging -->
+  <path d="M 265 492 L 336 492" fill="none" stroke="#1A73E8" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <!-- GCS Staging -> Pub/Sub -->
+  <path d="M 615 460 L 651 460" fill="none" stroke="#0F9D58" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <!-- Pub/Sub -> Worker -->
+  <path d="M 950 460 L 986 460" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#arrow-purple)"/>
+  <!-- Worker -> GCS Archive -->
+  <path d="M 1255 460 L 1291 460" fill="none" stroke="#1A73E8" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <!-- GCS Staging -> Firestore INGESTED -->
+  <path d="M 452 585 L 452 636" fill="none" stroke="#1A73E8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <!-- Worker -> Firestore PROCESSING/COMPLETED -->
+  <path d="M 1122 585 L 1122 636" fill="none" stroke="#7C3AED" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <!-- KMS -> Worker (decrypt/encrypt) -->
+  <path d="M 1050 275 L 1050 336" fill="none" stroke="#D97706" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+  <!-- CLI audit -> Firestore -->
+  <path d="M 265 575 L 285 575 L 285 730 L 336 730" fill="none" stroke="#374151" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+
+</svg>

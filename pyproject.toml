@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gcp-cloud-ops-pipeline"
+version = "0.1.0"
+description = "Event-driven GCP Cloud Engineering & Python Automation Pipeline across GCS, Pub/Sub, Firestore, Secret Manager, and Cloud KMS"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "google-cloud-storage>=2.14.0",
+    "google-cloud-pubsub>=2.19.0",
+    "google-cloud-firestore>=2.14.0",
+    "google-cloud-secret-manager>=2.18.0",
+    "google-cloud-kms>=2.21.0",
+    "google-auth>=2.27.0",
+    "cryptography>=42.0.0",
+    "click>=8.1.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+gcp-ops = "gcp_ops_pipeline.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-v"

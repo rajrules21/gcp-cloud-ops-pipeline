@@ -1,0 +1,8 @@
+google-cloud-storage>=2.14.0
+google-cloud-pubsub>=2.19.0
+google-cloud-firestore>=2.14.0
+google-cloud-secret-manager>=2.18.0
+google-cloud-kms>=2.21.0
+google-auth>=2.27.0
+cryptography>=42.0.0
+click>=8.1.7

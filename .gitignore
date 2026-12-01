@@ -1,0 +1,24 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+*.json.key
+*credentials*.json
+
+# Local state & OS artifacts
+.local_state/
+*.log
+.DS_Store
+Thumbs.db
