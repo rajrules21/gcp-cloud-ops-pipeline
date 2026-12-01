@@ -6,6 +6,10 @@ An end-to-end, event-driven cloud automation project built with **Python (`3.10+
 
 ## Architecture Overview
 
+### Topology View
+![GCP Cloud Engineering and Python Automation Pipeline Topology](./docs/architecture-drawio-style.png)
+
+### Detailed Component View
 ![GCP Cloud Engineering and Python Automation Pipeline Architecture](./docs/architecture.png)
 
 ---
@@ -24,8 +28,10 @@ gcp-cloud-ops-pipeline/
 ├── README.md                               # Architecture diagram, repository tree, setup, and CLI guide
 ├── spec.md                                 # Functional specification for all four pipeline modules
 ├── docs/
-│   ├── architecture.png                    # High-resolution event-driven GCP architecture diagram
-│   └── architecture.svg                    # Editable vector source for the architecture diagram
+│   ├── architecture.png                    # Detailed event-driven GCP component architecture diagram
+│   ├── architecture.svg                    # Editable vector source for the detailed diagram
+│   ├── architecture-drawio-style.png       # Topology / icon-flow architecture diagram
+│   └── architecture-drawio-style.svg       # Editable vector source for the topology diagram
 ├── samples/
 │   ├── release-manifest-v1.json            # Sample JSON artifact for ingestion & checksum verification
 │   └── compliance-audit-bundle.txt         # Sample text artifact demonstrating metadata & KMS encryption
