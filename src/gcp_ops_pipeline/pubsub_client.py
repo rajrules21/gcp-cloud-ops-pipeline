@@ -27,6 +27,7 @@ class PubSubClient:
         self._config = config
         self._logger = get_logger(__name__)
         creds = AnonymousCredentials() if config.local_emulator_mode else None
+        # Publisher/Subscriber clients automatically honor PUBSUB_EMULATOR_HOST when set
         self._publisher = publisher or pubsub_v1.PublisherClient(credentials=creds)
         self._subscriber = subscriber or pubsub_v1.SubscriberClient(credentials=creds)
 
@@ -77,6 +78,7 @@ class PubSubClient:
             "ack_deadline_seconds": 60,
         }
         if dead_letter_topic:
+            # Route poison-pill messages to the Dead-Letter Topic after max_delivery_attempts
             request["dead_letter_policy"] = DeadLetterPolicy(
                 dead_letter_topic=dead_letter_topic,
                 max_delivery_attempts=self._config.pubsub_max_delivery_attempts,
@@ -88,6 +90,7 @@ class PubSubClient:
 
     def ensure_topology(self) -> None:
         """Provision primary topic, DLT topic + subscription, and DLT-backed worker subscription."""
+        # Provision DLT topic & subscription first so the primary subscription can reference it
         self._ensure_topic(self.dlt_topic_path)
         self._ensure_subscription(self.dlt_subscription_path, self.dlt_topic_path)
         self._ensure_topic(self.topic_path)
@@ -134,6 +137,7 @@ class PubSubClient:
             try:
                 event = IngestEventMessage.from_json_bytes(received.message.data)
                 handler(event)
+                # Ack ONLY after durable Firestore + GCS persistence succeeds (at-least-once safety)
                 self._subscriber.acknowledge(
                     request={
                         "subscription": self.subscription_path,

@@ -29,6 +29,7 @@ class FirestoreLedger:
         """Persist initial INGESTED state idempotently (does not overwrite existing state)."""
         doc_ref = self._collection.document(event.event_id)
         snapshot = doc_ref.get()
+        # Guard against overwriting an already-PROCESSING or COMPLETED event on retry
         if not snapshot.exists:
             doc_ref.set(event.to_dict())
 
@@ -49,6 +50,7 @@ class FirestoreLedger:
 
         @firestore.transactional
         def _transition(txn: firestore.Transaction) -> bool:
+            # Optimistic concurrency lock: only one worker can observe INGESTED and flip to PROCESSING
             snapshot = doc_ref.get(transaction=txn)
             if not snapshot.exists:
                 return False

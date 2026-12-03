@@ -1,4 +1,6 @@
+# Local offline GCP emulator stack so the full pipeline runs with zero GCP billing.
 services:
+  # Local GCS-compatible object server (honored via STORAGE_EMULATOR_HOST)
   gcs-emulator:
     image: fsouza/fake-gcs-server:1.49
     container_name: gcp-ops-gcs-emulator
@@ -11,6 +13,7 @@ services:
       timeout: 3s
       retries: 10
 
+  # Official Google Cloud Pub/Sub emulator (honored via PUBSUB_EMULATOR_HOST)
   pubsub-emulator:
     image: gcr.io/google.com/cloudsdktool/google-cloud-cli:emulators
     container_name: gcp-ops-pubsub-emulator
@@ -23,6 +26,7 @@ services:
       timeout: 3s
       retries: 12
 
+  # Official Google Cloud Firestore emulator (honored via FIRESTORE_EMULATOR_HOST)
   firestore-emulator:
     image: gcr.io/google.com/cloudsdktool/google-cloud-cli:emulators
     container_name: gcp-ops-firestore-emulator

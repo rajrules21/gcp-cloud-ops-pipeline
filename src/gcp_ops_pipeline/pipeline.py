@@ -102,7 +102,9 @@ class PipelineService:
         actor = uploaded_by or self.config.uploaded_by
         object_name = f"{target_env}/{event_id}/{file_path.name}"
 
+        # 1. Encrypt sensitive classification via Cloud KMS, binding event_id as AAD
         encrypted_classification = self.kms.encrypt(classification, aad=event_id)
+        # 2. Upload artifact to GCS staging with SHA-256 and custom x-goog-meta-* tags
         sha256, _ = self.storage.upload_artifact(
             bucket_name=self.config.staging_bucket,
             file_path=file_path,
@@ -112,6 +114,7 @@ class PipelineService:
             extra_metadata={"event-id": event_id},
         )
 
+        # 3. Record durable INGESTED state in Firestore before emitting the Pub/Sub event
         now = utc_now_iso()
         ledger_event = PipelineEvent(
             event_id=event_id,
@@ -127,6 +130,7 @@ class PipelineService:
         )
         self.ledger.record_ingested(ledger_event)
 
+        # 4. Publish asynchronous notification so background workers can process & archive
         message = IngestEventMessage(
             event_id=event_id,
             bucket=self.config.staging_bucket,
@@ -155,6 +159,7 @@ class PipelineService:
     def process_event(self, message: IngestEventMessage) -> None:
         """Idempotently process one Pub/Sub event: claim -> verify SHA-256 -> archive -> COMPLETE."""
         start = time.monotonic()
+        # Atomically claim INGESTED -> PROCESSING; skip safely on duplicate Pub/Sub redeliveries
         claimed = self.ledger.claim_for_processing(message.event_id)
         if not claimed:
             log_event(
@@ -166,9 +171,11 @@ class PipelineService:
             return
 
         try:
+            # Verify byte integrity in staging against the SHA-256 recorded at ingestion
             payload = self.storage.download_bytes(message.bucket, message.object_name)
             actual_sha256 = compute_sha256_bytes(payload)
             if actual_sha256 != message.sha256:
+                # Permanent integrity failure: mark FAILED and return (allow ack) instead of infinite retry
                 reason = f"Checksum mismatch: expected {message.sha256}, got {actual_sha256}"
                 self.ledger.mark_failed(message.event_id, reason)
                 log_event(
@@ -183,6 +190,7 @@ class PipelineService:
             classification = self.kms.decrypt(
                 message.encrypted_classification, aad=message.event_id
             )
+            # Promote verified object to the processed archive bucket and write KMS-encrypted audit note
             archive_object = self.storage.copy_to_archive(
                 source_bucket=message.bucket,
                 object_name=message.object_name,

@@ -39,6 +39,7 @@ class GcsStorageClient:
         if client is not None:
             self._client = client
         elif config.local_emulator_mode:
+            # Pass AnonymousCredentials() so offline runs do not require ADC login
             client_options = (
                 {"api_endpoint": config.storage_emulator_host}
                 if config.storage_emulator_host
@@ -50,6 +51,7 @@ class GcsStorageClient:
                 client_options=client_options,
             )
         else:
+            # Live GCP mode relies on Application Default Credentials (ADC)
             self._client = storage.Client(project=config.project_id)
 
     def ensure_bucket(
@@ -66,12 +68,15 @@ class GcsStorageClient:
             try:
                 bucket = self._client.create_bucket(bucket, location=self._config.location)
             except Conflict:
+                # Handle concurrent bootstrap creation races cleanly
                 bucket = self._client.get_bucket(bucket_name)
 
         try:
+            # Enforce centralized IAM instead of legacy object ACLs
             bucket.iam_configuration.uniform_bucket_level_access_enabled = True
             bucket.versioning_enabled = enable_versioning
             if expire_after_days is not None:
+                # Automatically expire temporary staging objects after N days to bound costs
                 bucket.lifecycle_rules = [
                     {
                         "action": {"type": "Delete"},

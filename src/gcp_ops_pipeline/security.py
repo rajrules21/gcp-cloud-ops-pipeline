@@ -57,6 +57,7 @@ class LocalSecretsClient:
         versions = self._secrets.get(secret_id)
         if not versions:
             raise KeyError(f"Secret '{secret_id}' does not exist or has no versions.")
+        # "latest" resolves to the newest version that has not been disabled via rotation
         if version == "latest":
             for item in reversed(versions):
                 if item.enabled:
@@ -95,6 +96,7 @@ class GcpSecretManagerClient:
             self._client.get_secret(request={"name": name})
             return name
         except Exception:
+            # Create an automatically replicated secret container if it does not exist yet
             created = self._client.create_secret(
                 request={
                     "parent": parent,
@@ -130,11 +132,14 @@ class LocalKmsClient:
     _NONCE_BYTES = 12
 
     def __init__(self, passphrase: str) -> None:
+        # Derive a fixed 256-bit symmetric key from the local dev passphrase
         self._key = hashlib.sha256(passphrase.encode("utf-8")).digest()
         self._aesgcm = AESGCM(self._key)
 
     def encrypt(self, plaintext: str, aad: str | None = None) -> str:
+        # Fresh 96-bit CSPRNG nonce per encryption prevents nonce-reuse vulnerabilities
         nonce = os.urandom(self._NONCE_BYTES)
+        # Bind optional AAD (e.g., event_id) so ciphertext cannot be transplanted across records
         aad_bytes = aad.encode("utf-8") if aad else None
         ciphertext = self._aesgcm.encrypt(nonce, plaintext.encode("utf-8"), aad_bytes)
         return base64.b64encode(nonce + ciphertext).decode("ascii")
@@ -143,6 +148,7 @@ class LocalKmsClient:
         raw = base64.b64decode(ciphertext_b64.encode("ascii"))
         if len(raw) <= self._NONCE_BYTES:
             raise ValueError("Invalid encrypted payload length.")
+        # Split the prepended 12-byte nonce from the authenticated ciphertext+tag
         nonce, ciphertext = raw[: self._NONCE_BYTES], raw[self._NONCE_BYTES :]
         aad_bytes = aad.encode("utf-8") if aad else None
         plaintext = self._aesgcm.decrypt(nonce, ciphertext, aad_bytes)

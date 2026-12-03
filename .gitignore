@@ -22,3 +22,6 @@ build/
 *.log
 .DS_Store
 Thumbs.db
+
+# Local study notes
+SRE-STUDY-GUIDE.md
